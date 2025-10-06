@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Simple Blog</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #f4f4f4;
+      margin: 0;
+      padding: 20px;
+    }
+    h1 {
+      text-align: center;
+      color: #333;
+    }
+    #new-post {
+      max-width: 600px;
+      margin: 20px auto;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    input, textarea {
+      padding: 10px;
+      font-size: 16px;
+      width: 100%;
+      box-sizing: border-box;
+    }
+    button {
+      padding: 10px;
+      font-size: 16px;
+      background-color: #007BFF;
+      color: white;
+      border: none;
+      cursor: pointer;
+    }
+    button:hover {
+      background-color: #0056b3;
+    }
+    #posts {
+      max-width: 600px;
+      margin: 20px auto;
+    }
+    .post {
+      background-color: white;
+      padding: 15px;
+      margin-bottom: 15px;
+      border-radius: 5px;
+      box-shadow: 0 0 5px rgba(0,0,0,0.1);
+    }
+    .post h2 {
+      margin: 0 0 10px 0;
+    }
+  </style>
+</head>
+<body>
+
+  <h1>My Simple Blog</h1>
+
+  <div id="new-post">
+    <input type="text" id="title" placeholder="Post Title">
+    <textarea id="content" rows="5" placeholder="Post Content"></textarea>
+    <button onclick="addPost()">Add Post</button>
+  </div>
+
+  <div id="posts">
+    <!-- Blog posts will appear here -->
+  </div>
+
+  <script>
+    function addPost() {
+      const title = document.getElementById('title').value;
+      const content = document.getElementById('content').value;
+
+      if (title === "" || content === "") {
+        alert("Please fill in both fields!");
+        return;
+      }
+
+      const postDiv = document.createElement('div');
+      postDiv.className = 'post';
+
+      const postTitle = document.createElement('h2');
+      postTitle.innerText = title;
+
+      const postContent = document.createElement('p');
+      postContent.innerText = content;
+
+      postDiv.appendChild(postTitle);
+      postDiv.appendChild(postContent);
+
+      document.getElementById('posts').prepend(postDiv);
+
+      // Clear input fields
+      document.getElementById('title').value = '';
+      document.getElementById('content').value = '';
+    }
+  </script>
+
+</body>
+</html>
